@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Reportes</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            padding: 30px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #2980b9;
+            padding-bottom: 5px;
+            font-size: 1.8rem;
+            margin-top: 40px;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 40px;
+        }
+
+        li {
+            background: #ffffff;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease;
+            cursor: default;
+        }
+
+        li:hover {
+            background-color: #d6eaf8;
+        }
+
+        /* Resaltar precios */
+        li span.precio {
+            font-weight: bold;
+            color: #27ae60;
+            margin-left: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Reportes</h1>
+
+    <h2>Productos</h2>
+    <ul>
+        {% for p in productos %}
+        <li>
+            {{ p.nombre }} - {{ p.cantidad }} unidades - 
+            <span class="precio">Bs {{ "%.2f"|format(p.precio) }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Ventas</h2>
+    <ul>
+        {% for v in ventas %}
+        <li>
+            {{ v.nombre_cliente }} - 
+            <span class="precio">Bs {{ "%.2f"|format(v.monto_total) }}</span> - 
+            {{ v.fecha }} - Vendedor: <strong>{{ v.usuario }}</strong>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Clientes frecuentes</h2>
+    <ul>
+        {% for c in clientes %}
+        <li>
+            {{ c.nombre_cliente }} - {{ c.total_compras }} compras - 
+            <span class="precio">Bs {{ "%.2f"|format(c.total_gastado) }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

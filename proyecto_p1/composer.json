@@ -1,0 +1,20 @@
+{
+    "name": "pc-lab-cisco-5/mvcframework",
+    "description": "Mi primer framework",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Saul1023",
+            "email": "saul10531725@gmail.com"
+        }
+    ],
+    "require": {
+        "nette/database": "^3.2"
+    }
+}
